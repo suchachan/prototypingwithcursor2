@@ -1,50 +1,66 @@
-/* CSS Reset */
-/* 1. Use a more-intuitive box-sizing model */
-*, *::before, *::after {
-  box-sizing: border-box;
+:root {
+  --background: #E5C8C3;
+  --text: #8B4B37;
+  --accent: #C67B5C;
+  --card-bg: #ffffff;
+  --card-hover: #f8f1ef;
+  --border: #8B9B8B;
+  --focus-outline: #8B4B37;
 }
 
-/* 2. Remove default margin */
 * {
+  box-sizing: border-box;
+  padding: 0;
   margin: 0;
 }
 
+html,
 body {
-  /* 3. Add accessible line-height */
+  max-width: 100vw;
+  overflow-x: hidden;
+  background-color: var(--background);
+  color: var(--text);
+  text-shadow: none;
   line-height: 1.5;
-  /* 4. Improve text rendering */
-  -webkit-font-smoothing: antialiased;
-  /* 5. Set default font */
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-/* 5. Improve media defaults */
-img, picture, video, canvas, svg {
-  display: block;
-  max-width: 100%;
+/* Reduce motion if user prefers it */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
-/* 6. Inherit fonts for form controls */
-input, button, textarea, select {
-  font: inherit;
+/* Remove scanlines effect as it doesn't fit the new theme */
+body::after {
+  display: none;
 }
 
-/* 7. Avoid text overflows */
-p, h1, h2, h3, h4, h5, h6 {
-  overflow-wrap: break-word;
+/* Improve focus visibility */
+*:focus {
+  outline: 3px solid var(--focus-outline);
+  outline-offset: 2px;
 }
 
-/* 8. Improve line wrapping */
-p {
-  text-wrap: pretty;
-}
-h1, h2, h3, h4, h5, h6 {
-  text-wrap: balance;
+/* Skip animation if reduced motion is preferred */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes blink {
+    0% { opacity: 1; }
+    50% { opacity: 0.8; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes float {
+    0% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+    100% { transform: translateY(0px); }
+  }
 }
 
-/*
-  9. Create a root stacking context
-*/
-#root, #__next {
-  isolation: isolate;
+a {
+  color: inherit;
+  text-decoration: none;
 } 
