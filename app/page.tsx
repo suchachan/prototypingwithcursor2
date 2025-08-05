@@ -14,6 +14,16 @@ export default function Home() {
       description: 'An interactive button that creates a colorful confetti explosion',
       path: '/prototypes/confetti-button'
     },
+    {
+      title: 'Digital Piano',
+      description: 'An interactive piano you can play with your keyboard, featuring recording capabilities',
+      path: '/prototypes/digital-piano'
+    },
+    {
+      title: 'Typography Experiments',
+      description: 'Interactive typography effects using pure CSS, including 3D text, circular text, and variable fonts',
+      path: '/prototypes/typography-experiments'
+    },
   ];
 
   return (

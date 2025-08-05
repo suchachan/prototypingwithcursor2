@@ -1,0 +1,255 @@
+.backButton {
+  position: fixed;
+  top: 2rem;
+  left: 2rem;
+  padding: 0.8rem 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.backButton:hover {
+  background: var(--card-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.backButton:active {
+  transform: translateY(0);
+}
+
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background-color: var(--background);
+  color: var(--text);
+}
+
+.title {
+  font-size: clamp(1.5rem, 5vw, 2.5rem);
+  margin-bottom: 2rem;
+  text-align: center;
+  color: var(--text);
+}
+
+.pianoContainer {
+  background: var(--card-bg);
+  padding: 2rem;
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(139, 75, 55, 0.1);
+  border: 1px solid var(--border);
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.keyboard {
+  display: flex;
+  justify-content: center;
+  position: relative;
+  margin: 0 auto;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+  min-height: 220px;
+  background: #1a1a1a;
+  border-radius: 8px;
+  border: 2px solid #000;
+}
+
+.keyboardInstructions {
+  text-align: center;
+  margin: 2rem 0;
+  padding: 1rem;
+  background: rgba(139, 75, 55, 0.05);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.keyboardInstructions p {
+  margin: 0.5rem 0;
+}
+
+.key {
+  position: relative;
+  width: 60px;
+  height: 200px;
+  margin: 0;
+  padding-bottom: 8px;
+  background: #ffffff;
+  border: 1px solid #000000;
+  border-radius: 0 0 5px 5px;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  font-size: 0.8rem;
+  color: #666;
+  transition: all 0.1s ease;
+  z-index: 0;
+}
+
+.key::after {
+  content: attr(data-note);
+  position: absolute;
+  bottom: 15px;
+  font-size: 1.2rem;
+  color: #999;
+}
+
+.key.middleC {
+  background: #f0f0f0;
+}
+
+.key:hover {
+  background: #f5f5f5;
+}
+
+.key:active,
+.keyPressed {
+  background: #f0f0f0;
+  transform: translateY(1px);
+}
+
+.blackKey {
+  position: absolute;
+  width: 36px; /* Narrower width */
+  height: 120px;
+  background: #000000;
+  border: 1px solid #000000;
+  border-radius: 0 0 3px 3px;
+  z-index: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 8px;
+  color: #666;
+  font-size: 0.8rem;
+  box-shadow: 
+    inset 0 -5px 10px rgba(255,255,255,0.1),
+    2px 2px 4px rgba(0,0,0,0.2);
+  top: 1rem;
+}
+
+/* Position each black key relative to its white keys */
+.blackKey[data-note="C#"] {
+  left: calc(60px - 18px); /* Center between C and D */
+}
+
+.blackKey[data-note="D#"] {
+  left: calc(120px - 18px); /* Center between D and E */
+}
+
+.blackKey[data-note="F#"] {
+  left: calc(240px - 18px); /* Center between F and G */
+}
+
+.blackKey[data-note="G#"] {
+  left: calc(300px - 18px); /* Center between G and A */
+}
+
+.blackKey[data-note="A#"] {
+  left: calc(360px - 18px); /* Center between A and B */
+}
+
+.blackKey::after {
+  content: attr(data-note);
+  position: absolute;
+  bottom: 15px;
+  color: #666;
+}
+
+.blackKey:hover {
+  background: #222;
+}
+
+.blackKey:active,
+.blackKeyPressed {
+  background: #333;
+  transform: translateY(2px);
+  box-shadow: 
+    inset 0 -3px 8px rgba(255,255,255,0.1),
+    1px 1px 2px rgba(0,0,0,0.2);
+}
+
+.controls {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.button {
+  padding: 0.8rem 1.5rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0.9rem;
+}
+
+.button:hover {
+  background: var(--card-hover);
+  transform: translateY(-2px);
+}
+
+.button:active {
+  transform: translateY(0);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.activeButton {
+  background: var(--accent);
+  color: white;
+}
+
+@media (max-width: 768px) {
+  .key {
+    width: 45px;
+    height: 150px;
+    font-size: 0.8rem;
+  }
+  
+  .key::after {
+    font-size: 1rem;
+  }
+  
+  .blackKey {
+    width: 30px;
+    height: 90px;
+    font-size: 0.7rem;
+  }
+  
+  .controls {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .keyboardInstructions {
+    font-size: 0.8rem;
+  }
+} 
